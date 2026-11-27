@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f5f1">
+<title>HTML · Практика та тест · 8 клас</title>
+<style>
+:root{font-family:Segoe UI,system-ui,sans-serif;color:#213a4a;background:#f4f5f1;--blue:#225bc7;--line:#d9e0e2;--muted:#5c6d74;--green:#256649}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:0 24px 48px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0;border-bottom:1px solid var(--line);margin-bottom:24px}.brand{font-size:21px;font-weight:750;letter-spacing:-.5px}.steps{display:flex;gap:15px;list-style:none;padding:0;margin:0;font-size:13px;color:var(--muted);flex-wrap:wrap}.steps [aria-current]{color:var(--blue);font-weight:750}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:20px}.narrow{max-width:700px;margin:30px auto}h1{font-size:30px;line-height:1.2;letter-spacing:-.6px;margin:0 0 16px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:16px 0 8px}p,li{line-height:1.65}p{margin:10px 0}a{color:var(--blue)}button,input,select,textarea{font:inherit}button{min-height:46px;padding:10px 16px;border-radius:9px;border:1px solid #b9c8ce;background:white;color:#233e50;font-weight:650;cursor:pointer}button:hover{background:#eef3fb}button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button:disabled{opacity:.55;cursor:default}label{display:block;font-size:14px;font-weight:650;margin:14px 0 6px}input,select,textarea{width:100%;min-height:46px;padding:10px;border:1px solid #b8c5cd;border-radius:8px;background:white;color:#203d50}textarea{resize:vertical;line-height:1.55}button:focus-visible,a:focus-visible,input:focus,select:focus,textarea:focus,summary:focus-visible{outline:3px solid #edc15d;outline-offset:2px}h1:focus{outline:none}.small{font-size:13px;color:var(--muted)}.eyebrow{font-size:12px;color:#4b6575;font-weight:750;letter-spacing:.08em;margin:0 0 12px}.policy{background:#f0f4fb;border-radius:12px;padding:16px 18px;font-size:15px}.actions{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.progress-line{display:flex;gap:15px;align-items:center;font-size:13px;margin:0 0 14px}progress{accent-color:var(--blue);height:8px;flex:1;min-width:40px}#taskNav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}#taskNav button{width:44px;min-height:44px;border-radius:50%;padding:0;font-size:13px}#taskNav [aria-current]{background:#213e54;border-color:#213e54;color:#fff}#taskNav .done{border-color:#6da88a}#taskNav .done:not([aria-current]){background:#edf7f0;color:var(--green)}.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:20px}.studio>div,.studio>aside{min-width:0}.instruction{font-size:17px}pre{font:14px/1.9 Consolas,'Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fb;padding:15px;border:1px solid #d9e3ef;border-radius:10px;margin:0}code{font-family:Consolas,'Courier New',monospace}.blank{font:inherit;vertical-align:baseline;min-width:48px;max-width:100%;min-height:44px;margin:3px 1px;padding:5px 9px;background:#eaf1ff;border:1px dashed #3972bc;color:#17479a;overflow-wrap:anywhere}.blank.filled{background:#fff;border-style:solid}.blank:disabled{opacity:1;color:#244a39;background:#f1f7f3;border-color:#9ebca9}.options{display:grid;gap:9px;margin-top:18px}.options button{text-align:left;line-height:1.5;font-weight:500}.options .selected{background:#eaf1ff;border:2px solid var(--blue)}.feedback{padding-top:10px;font-size:14px}.feedback:empty{display:none}.feedback.good{color:var(--green)}.feedback.bad{color:#794515}.feedback ul{padding-left:22px}.warning{padding:15px;border:1px solid #dfc17b;background:#fff6de;border-radius:10px;margin-bottom:20px}.frame-wrap{background:#e9edf1;border:1px solid #cbd5e1;border-radius:12px;overflow:auto;padding:10px}iframe{border:0;background:white;width:100%;min-height:300px;display:block}iframe.phone{width:320px;max-width:100%;margin:auto}.frame-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#editor{min-height:470px;font:14px/1.6 Consolas,'Courier New',monospace;tab-size:2}.rubric{padding-left:22px;font-size:14px}dialog{width:min(650px,calc(100% - 28px));max-height:calc(100dvh - 28px);border:1px solid var(--line);border-radius:15px;padding:20px;color:inherit}dialog::backdrop{background:#132b44a0}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog-head h2{font-size:18px;margin:0}#choices{display:grid;gap:8px;margin-top:14px}#choices button{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-family:Consolas,'Courier New',monospace}.quiz-question{border:0;border-bottom:1px solid var(--line);margin:22px 0;padding:0 0 16px;min-inline-size:0}.quiz-question legend{font-weight:650;line-height:1.5;padding:0}.radio-option{display:flex;align-items:center;gap:12px;background:#f5f7fb;border-radius:8px;padding:8px 10px;min-height:44px;cursor:pointer}.radio-option input{width:18px;min-height:18px;flex:none;accent-color:var(--blue)}.scores{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:20px 0}.score-card{background:#f0f4fa;padding:20px;border-radius:12px}.score{font-size:36px;font-weight:750;color:var(--blue)}details{margin-top:20px}summary{cursor:pointer;font-weight:650;line-height:1.5}.result-row{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}#saveStatus{margin-top:12px}[hidden]{display:none!important}@media(max-width:740px){main{padding:0 12px 30px}header{display:block;padding:18px 0}.steps{margin-top:12px;gap:10px}.panel{padding:17px;border-radius:14px}.narrow{margin:20px auto}h1{font-size:25px}.studio,.scores{grid-template-columns:1fr}.actions button{flex:1 1 auto}.instruction{font-size:16px}pre{font-size:13px;padding:10px}#editor{min-height:380px}.score{font-size:30px}}@media print{header,.actions,#taskNav,#saveStatus{display:none}.panel{border:0;padding:0}.scores{grid-template-columns:repeat(2,1fr)}}
+button{touch-action:manipulation}
+</style>
+</head>
+<body><main>
+<header><span class="brand">Вебмайстерня</span><ol class="steps" id="steps" aria-label="Етапи роботи"><li>Дані</li><li>Практика</li><li>Тест</li><li>Результати</li></ol></header>
+<div class="warning" id="storageWarning" hidden role="alert">Автозбереження недоступне. Залиш сторінку відкритою, а після роботи завантаж звіт і власну вебсторінку.</div>
+<noscript><p class="warning">Увімкни JavaScript у браузері, щоб виконувати вправи.</p></noscript>
+<section id="identity" class="panel narrow" hidden>
+<p class="eyebrow">8 КЛАС · HTML · ОДИН УРОК</p><h1 tabindex="-1">Створи свою першу HTML-сторінку</h1>
+<p>Виконуй вправи послідовно від першого рядка HTML до готової сторінки. Потім пройди окремий тест.</p>
+<form id="identityForm"><label for="surname">Прізвище</label><input id="surname" required maxlength="60" autocomplete="family-name"><label for="firstName">Ім’я</label><input id="firstName" required maxlength="60" autocomplete="given-name"><label for="className">Клас</label><input id="className" required maxlength="15" placeholder="Наприклад, 8-А">
+<p class="policy">16 коротких вправ, одна підсумкова сторінка й тест із 12 запитань. Окремі оцінки за практику та тест. Правильна перша перевірка дає 100% балів, друга - 90%, наступні - 80%. Редагування й перегляд вільні. Помилка враховується лише після натискання «Перевірити».</p><button class="primary" type="submit">Почати практику →</button></form>
+<p class="small">Орієнтир на 40 хв - 20 хв на вправи, 10 хв на сторінку, 8 хв на тест і 2 хв на завантаження результатів.</p>
+</section>
+<section id="practice" hidden><div class="progress-line"><span id="taskCount"></span><progress id="progress" aria-label="Перевірені завдання"></progress></div><nav id="taskNav" aria-label="Вправи"></nav><div class="panel"><p id="eyebrow" class="eyebrow"></p><h1 id="taskTitle" tabindex="-1"></h1><p id="instruction" class="instruction"></p><div id="work"></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="actions"><button type="button" id="prev">← Назад</button><button type="button" id="check" class="primary">Перевірити</button><button type="button" id="next">Далі →</button></div></div></section>
+<section id="quiz" class="panel narrow" hidden><p class="eyebrow">HTML · 12 ЗАПИТАНЬ</p><h1 tabindex="-1">Перевір себе</h1><p>Одна відповідь у кожному запитанні. Результат з’явиться після завершення всього тесту.</p><form id="quizForm"><div id="questions"></div><button type="submit" class="primary">Завершити тест</button></form></section>
+<section id="results" class="panel" hidden><p class="eyebrow">HTML · ПРАКТИКА ТА ТЕСТ</p><h1 tabindex="-1">Твої результати</h1><p id="student"></p><div id="scores" class="scores"></div><p>Робота збережена в цьому браузері на цьому пристрої. Завантаж звіт і прикріпи до завдання в Classroom. Власну HTML-сторінку можна надіслати окремо.</p><div class="actions"><button id="exportReport" class="primary" type="button">Завантажити звіт</button><button id="exportPage" type="button">Моя вебсторінка.html</button><button id="newWork" type="button">Нова робота</button></div><details><summary>Бали за практику</summary><div id="practiceDetails"></div></details><details><summary>Відповіді тесту</summary><div id="quizDetails"></div></details></section>
+<p class="small" id="saveStatus" role="status"></p>
+<dialog id="picker" aria-labelledby="pickerTitle"><div class="dialog-head"><h2 id="pickerTitle"></h2><form method="dialog"><button>Закрити</button></form></div><div id="choices"></div></dialog>
+</main><script>
+'use strict';
+// Lesson content follows the supplied lesson 43-44 teaching package.
+const field=(options,valid,hint)=>({options,valid,hint});
+const choice=(id,title,goal,options,answer,hint)=>({id,title,goal,options,answer,hint,kind:'choice',points:2});
+const blanks=(id,title,goal,code,fields)=>({id,title,goal,code,fields,kind:'code',points:2});
+const lessons=[
+blanks('p01','Початок HTML-документа',
+'Познач документ як HTML5. Інші рядки заготовки вже готові.',
+'@@\n<html>\n<head>\n  <title>Мій сайт</title>\n</head>\n<body>\n</body>\n</html>',[
+field(['<doctype html>','<!DOCTYPE html>','<!DOCTYPE python>'],['<!DOCTYPE html>'],'Перевір декларацію на початку HTML-файлу: <!DOCTYPE html>.')]),
+blanks('p02','Межі документа та мова',
+'Увесь документ має бути всередині елемента html. Основна мова сторінки - українська.',
+'<!doctype html>\n<@@ lang="@@">\n<head>\n  <title>Мій сайт</title>\n</head>\n<body>\n</body>\n</@@>',[
+field(['body','html','head'],['html'],'Кореневий елемент документа - html.'),
+field(['ua','uk','en'],['uk'],'Код української мови - uk.'),
+field(['head','body','html'],['html'],'Закривальний тег повинен завершувати кореневий елемент.')]),
+blanks('p03','Службова частина та вміст',
+'Назва вкладки має бути у службовій частині документа. Речення «Вітаємо!» має відображатися на сторінці.',
+'<!doctype html>\n<html lang="uk">\n<@@>\n  <title>Гуртки школи</title>\n</@@>\n<@@>\n  <p>Вітаємо!</p>\n</@@>\n</html>',[
+field(['body','head','title'],['head'],'Службова частина документа - head.'),
+field(['head','body','html'],['head'],'Закрий службову частину тим самим іменем тегу.'),
+field(['head','body','title'],['body'],'Видимий вміст розміщують у body.'),
+field(['html','head','body'],['body'],'Завершення видимої частини - </body>.')]),
+blanks('p04','Український текст',
+'У службовій частині вкажи кодування UTF-8, щоб українські символи відображалися правильно.',
+'<head>\n  <meta @@="@@">\n  <title>Гуртки школи</title>\n</head>',[
+field(['lang','charset','href'],['charset'],'Кодування задає атрибут charset елемента meta.'),
+field(['uk','UTF-8','html'],['UTF-8'],'Потрібне кодування UTF-8.')]),
+blanks('p05','Назва вкладки браузера',
+'На вкладці браузера має бути «Гуртки школи». Заголовок у видимій частині документа залиш «Обери заняття».',
+'<head>\n  <meta charset="UTF-8">\n  <@@>Гуртки школи</@@>\n</head>\n<body>\n  <h1>Обери заняття</h1>\n</body>',[
+field(['h1','title','p'],['title'],'Назву вкладки задає title у службовій частині.'),
+field(['title','head','h1'],['title'],'Закривальний тег має відповідати відкривальному.')]),
+blanks('p06','Ширина екрана',
+'Налаштуй сторінку так, щоб браузер ураховував ширину екрана пристрою. Назву вкладки залиш без змін.',
+'<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="@@">\n  <title>Гуртки школи</title>\n</head>',[
+field(['width=1200','width=device-width, initial-scale=1','height=device-width'],['width=device-width, initial-scale=1'],'Для ширини екрана використовують width=device-width. initial-scale=1 задає початковий масштаб.')]),
+blanks('p07','Головний заголовок',
+'Текст «Обери заняття» має бути заголовком першого рівня, який відображається на сторінці.',
+'<body>\n  <@@>Обери заняття</@@>\n</body>',[
+field(['title','h1','p'],['h1'],'Головний заголовок у видимій частині - h1.'),
+field(['h2','h1','title'],['h1'],'Відкривальний і закривальний теги мають однакове ім’я.')]),
+blanks('p08','Розділ і два абзаци',
+'Після головного заголовка додай розділ другого рівня «Розклад». Кожне речення про заняття має бути окремим абзацом.',
+'<h1>Обери заняття</h1>\n<@@>Розклад</@@>\n<@@>Робототехніка - у вівторок.</@@>\n<p>Малювання - у середу.</p>',[
+field(['h1','h2','title'],['h2'],'Підрозділ після h1 позначають h2.'),
+field(['h2','p','h1'],['h2'],'Закрий заголовок другого рівня.'),
+field(['p','title','img'],['p'],'Окремий абзац позначають p.'),
+field(['h2','p','img'],['p'],'Пара тегів p обмежує один абзац.')]),
+blanks('p09','Важливе слово в абзаці',
+'Лише назву «Робототехніка» познач як важливий текст. Усе речення має залишитися одним абзацом.',
+'<p><@@>Робототехніка</@@> - у вівторок.</p>',[
+field(['h1','strong','p'],['strong'],'Для важливого фрагмента всередині абзацу використай strong.'),
+field(['p','strong','h1'],['strong'],'Спочатку закрий вкладений елемент, а потім абзац.')]),
+blanks('p10','Посилання на джерело',
+'Зроби текст «Мала академія наук» посиланням на https://man.gov.ua/.',
+'<a @@="https://man.gov.ua/">Мала академія наук</a>',[
+field(['src','href','link'],['href'],'Адресу гіперпосилання задає href.')]),
+blanks('p11','Зображення на сторінці',
+'Встав зображення з файлу school.jpg. Опис «Будівля школи» має бути доступний, якщо зображення не завантажиться.',
+'<img @@="school.jpg" alt="Будівля школи">',[
+field(['href','src','file'],['src'],'Адресу файлу зображення задає src. school.jpg - умовний файл для цієї вправи.')]),
+blanks('p12','Колір тексту заголовка',
+'Зроби головний заголовок синім. Фон має залишитися без змін.',
+'<h1 @@="@@">Обери заняття</h1>',[
+field(['color','style','font'],['style'],'Правило оформлення записують в атрибуті style.'),
+field(['background: blue','color = blue','color: blue','color: #0000ff'],['color: blue','color: #0000ff'],'Властивість color задає колір тексту. Синій можна вказати назвою або кодом.')]),
+blanks('p13','Розділювач і підпис',
+'Після відомостей додай горизонтальну лінію. Підпис автора має бути заголовком третього рівня.',
+'<p>Запрошуємо до наших гуртків.</p>\n@@\n<@@>Олена Учениця</@@>',[
+field(['<br>','<hr>','</hr>'],['<hr>'],'hr - непарний елемент, що відображає горизонтальну лінію.'),
+field(['h1','h3','title'],['h3'],'Для підпису за умовою потрібен заголовок третього рівня.'),
+field(['h3','h2','p'],['h3'],'Закривальний тег має відповідати h3.')]),
+blanks('p14','Кнопка на сторінці',
+'Додай кнопку з написом «Готово». Потрібен елемент для натискання, а не поле для введення тексту.',
+'<input type="@@" value="@@">',[
+field(['text','button','image'],['button'],'Тип button задає кнопку.'),
+field(['Готово','Натисни','button'],['Готово'],'Напис елемента input задає атрибут value.')]),
+choice('p15','Збережи HTML-файл',
+'Код сторінки вже набрано в текстовому редакторі. Як зберегти головну сторінку, щоб її можна було відкрити браузером?',[
+'Зберегти як index.html у кодуванні UTF-8',
+'Зберегти як index.html.txt',
+'Зберегти як index.py'],0,'HTML-файл має розширення .html. Перевір, щоб редактор не додав .txt.'),
+choice('p16','Побач зміни у браузері',
+'Учень змінив заголовок у редакторі. Сторінка вже відкрита в браузері. Як побачити оновлений заголовок?',[
+'Лише закрити вкладку редактора без збереження',
+'Зберегти HTML-файл і оновити сторінку в браузері',
+'Змінити розширення файлу на .py'],1,'Браузер має повторно прочитати збережену версію файлу.'),
+{id:'project',title:'Збери повну сторінку',kind:'project',points:8,
+goal:'Доповни заготовку за вимогами. Тут об’єднано те, що вже було у вправах. Перевір готову сторінку та завантаж свій index.html.'}
+];
+const quizQuestions=[
+['З чого починається HTML5-документ?',['<!DOCTYPE html>','<python>','</body>'],0],
+['Який елемент охоплює службову й видиму частини документа?',['title','html','p'],1],
+['Де розміщують службові відомості документа?',['У h1','У p','У head'],2],
+['Який запис задає кодування UTF-8?',['<meta charset="UTF-8">','<html charset="uk">','<meta href="UTF-8">'],0],
+['Який елемент задає назву вкладки?',['h1','title','p'],1],
+['Де розташовується видимий вміст документа?',['У title','У head','У body'],2],
+['Який тег задає заголовок першого рівня?',['h1','title','p'],0],
+['Який запис правильно виділяє важливе слово?',['<strong>Слово<strong>','<strong>Слово</strong>','<strong/Слово>'],1],
+['Який атрибут задає адресу гіперпосилання?',['src','charset','href'],2],
+['Який запис вставляє зображення?',['<img src="school.jpg">','<a src="school.jpg">','<image href="school.jpg">'],0],
+['Що робить style="color: blue" у заголовку?',['Змінює назву вкладки','Робить колір тексту синім','Задає адресу посилання'],1],
+['Що робити після зміни локального HTML-файлу?',['Перейменувати його на .txt','Видалити body','Зберегти файл і оновити сторінку'],2]
+];
+const initialCode=`<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мій сайт</title>
+</head>
+<body>
+</body>
+</html>`;
+const projectGoals=[
+'Збережи структуру документа, lang="uk", кодування UTF-8 та налаштування ширини екрана.',
+'Назви вкладку «Гуртки школи».',
+'Додай синій заголовок h1 «Обери заняття», а під ним - h2 «Розклад».',
+'Додай два окремі абзаци: «Робототехніка - у вівторок.» і «Малювання - у середу.». Слово «Робототехніка» всередині першого абзацу виділи елементом strong.',
+'Після абзаців додай посилання на https://man.gov.ua/ із текстом «Мала академія наук».',
+'Після посилання постав hr, а під ним - h3 зі своїм прізвищем та ім’ям, як у даних учня.'
+];
+
+// APPLICATION
+const KEY='html-practice-single-lesson-v1';
+const fresh=()=>({stage:'identity',index:0,profile:null,answers:{},history:{},project:initialCode,quiz:[],result:null});
+let state=fresh(),storageOK=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved && ['identity','practice','quiz','results'].includes(saved.stage) &&
+    Number.isInteger(saved.index) && saved.index>=0 && saved.index<lessons.length &&
+    saved.answers && saved.history && Array.isArray(saved.quiz) &&
+    typeof saved.project==='string' &&
+    (saved.stage==='identity'||saved.profile) && (saved.stage!=='results'||saved.result)) state=saved;
+}catch{storageOK=false;}
+const $=id=>document.getElementById(id);
+const el=(tag,text,className)=>{
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(className) node.className=className;
+  return node;
+};
+const add=(parent,tag,text,className)=>parent.appendChild(el(tag,text,className));
+function button(text,action,className){
+  const node=el('button',text,className);
+  node.type='button';
+  node.addEventListener('click',action);
+  return node;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+  catch{storageOK=false;}
+  $('storageWarning').hidden=storageOK;
+  $('saveStatus').textContent=storageOK?'Прогрес зберігається автоматично в цьому браузері.':'Прогрес доступний лише до закриття сторінки.';
+}
+const current=()=>lessons[state.index];
+const history=t=>state.history[t.id]??[];
+const solved=t=>history(t).some(row=>row.correct);
+const fullName=()=>state.profile.surname+' '+state.profile.firstName;
+const normalize=text=>String(text??'').trim().replace(/[\u2013\u2014]/g,'-').replace(/\s+/g,' ');
+function draft(t){return t.kind==='project'?state.project:state.answers[t.id];}
+function signature(t){return JSON.stringify(draft(t));}
+function go(stage){state.stage=stage;save();render(true);}
+function selectTask(index){state.index=index;state.stage='practice';save();render(true);}
+function render(focus=false){
+  for(const id of ['identity','practice','quiz','results']) $(id).hidden=id!==state.stage;
+  const activeStep=['identity','practice','quiz','results'].indexOf(state.stage);
+  Array.from($('steps').children).forEach((step,i)=>{
+    if(i===activeStep) step.setAttribute('aria-current','step');
+    else step.removeAttribute('aria-current');
+  });
+  if(state.stage==='practice') renderTask();
+  if(state.stage==='quiz') renderQuiz();
+  if(state.stage==='results') renderResults();
+  $('storageWarning').hidden=storageOK;
+  if(focus){window.scrollTo(0,0);$(state.stage).querySelector('h1').focus({preventScroll:true});}
+}
+$('identityForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const values=['surname','firstName','className'].map(id=>$(id).value.trim());
+  ['surname','firstName','className'].forEach((id,i)=>$(id).setCustomValidity(values[i]?'':'Введи дані без порожніх пробілів.'));
+  if(!event.currentTarget.reportValidity()) return;
+  state.profile={surname:values[0],firstName:values[1],className:values[2]};
+  go('practice');
+});
+for(const id of ['surname','firstName','className']) $(id).addEventListener('input',()=>$(id).setCustomValidity(''));
+let pickerTrigger=null;
+function openPicker(trigger,t,index){
+  pickerTrigger=trigger;
+  $('pickerTitle').textContent='Пропуск '+(index+1);
+  $('choices').replaceChildren();
+  t.fields[index].options.forEach((fragment,value)=>{
+    const option=button(fragment,()=>{
+      const answers=state.answers[t.id]??[];
+      answers[index]=value;
+      state.answers[t.id]=answers;
+      trigger.textContent=fragment;
+      trigger.classList.add('filled');
+      trigger.setAttribute('aria-label','Пропуск '+(index+1)+' · '+fragment);
+      save();
+      showFeedback();
+      updateCodePreview(t);
+      $('picker').close();
+    });
+    if(state.answers[t.id]?.[index]===value) option.classList.add('selected');
+    $('choices').append(option);
+  });
+  $('picker').showModal();
+}
+$('picker').addEventListener('close',()=>pickerTrigger?.focus({preventScroll:true}));
+function renderTask(){
+  const t=current();
+  const count=lessons.filter(entry=>history(entry).length>0).length;
+  $('taskCount').textContent='Опрацьовано '+count+' із '+lessons.length;
+  $('progress').value=count;
+  $('progress').max=lessons.length;
+  $('taskNav').replaceChildren();
+  lessons.forEach((entry,i)=>{
+    const node=button(entry.kind==='project'?'П':String(i+1),()=>selectTask(i));
+    node.setAttribute('aria-label','Завдання '+(i+1)+' · '+entry.title+(solved(entry)?' · зараховано':''));
+    if(i===state.index) node.setAttribute('aria-current','step');
+    if(solved(entry)) node.classList.add('done');
+    $('taskNav').append(node);
+  });
+  $('eyebrow').textContent=t.kind==='project'?'ПІДСУМКОВА СТОРІНКА · 8 БАЛІВ':'ПРАКТИКА HTML · '+(state.index+1)+' / 16 · 2 БАЛИ';
+  $('taskTitle').textContent=t.title;
+  $('instruction').textContent=t.goal;
+  $('work').replaceChildren();
+  if(t.kind==='choice') renderChoice(t);
+  if(t.kind==='code') renderCode(t);
+  if(t.kind==='project') renderProject();
+  $('prev').disabled=state.index===0;
+  $('check').disabled=solved(t);
+  $('check').textContent='Перевірити';
+  $('next').textContent=t.kind==='project'?'До тесту →':'Далі →';
+  showFeedback();
+}
+function renderChoice(t){
+  const area=add($('work'),'div',undefined,'options');
+  area.setAttribute('role','group');
+  area.setAttribute('aria-label','Варіанти відповіді');
+  t.options.forEach((text,index)=>{
+    const node=button(text,()=>{
+      state.answers[t.id]=index;
+      for(const [i,sibling] of Array.from(area.children).entries()){
+        sibling.classList.toggle('selected',i===index);
+        sibling.setAttribute('aria-pressed',i===index);
+      }
+      save();showFeedback();
+    });
+    node.classList.toggle('selected',state.answers[t.id]===index);
+    node.setAttribute('aria-pressed',state.answers[t.id]===index);
+    node.disabled=solved(t);
+    area.append(node);
+  });
+}
+
+function renderCode(t){
+  const studio=add($('work'),'div',undefined,'studio');
+  const left=add(studio,'div');
+  add(left,'p','Натисни пропуск і вибери фрагмент.','small');
+  const code=add(left,'pre');code.id='code';
+  const pieces=t.code.split('@@');
+  pieces.forEach((piece,i)=>{
+    code.append(document.createTextNode(piece));
+    if(i<t.fields.length){
+      const value=state.answers[t.id]?.[i];
+      const node=button(t.fields[i].options[value]??'···',()=>openPicker(node,t,i),'blank');
+      node.classList.toggle('filled',value!==undefined);
+      node.setAttribute('aria-label','Пропуск '+(i+1));
+      node.disabled=solved(t);code.append(node);
+    }
+  });
+  const right=add(studio,'aside');
+  add(right,'h2','Перегляд сторінки');
+  add(right,'p','Результат поточних фрагментів. Посилання в навчальному перегляді не виконують перехід.','small');
+  const frame=add(right,'iframe');frame.id='codeFrame';frame.title='Результат HTML-фрагмента';frame.setAttribute('sandbox','');
+  const title=add(right,'p',undefined,'small');title.id='previewTitle';
+  const note=add(right,'p',undefined,'small');note.id='previewNote';
+  updateCodePreview(t);
+}
+const previewPolicy="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
+function safePreview(source){
+  const doc=new DOMParser().parseFromString(source,'text/html');
+  for(const node of doc.querySelectorAll('script,iframe,object,embed,base,link,meta[http-equiv],form')) node.remove();
+  for(const node of doc.querySelectorAll('*')){
+    for(const attr of Array.from(node.attributes)){
+      if(/^on/i.test(attr.name)||['srcdoc','href','action','formaction'].includes(attr.name)) node.removeAttribute(attr.name);
+    }
+    if(node.hasAttribute('src') && !/^data:image\//i.test(node.getAttribute('src'))) node.removeAttribute('src');
+    if(node.tagName==='IMG' && !node.hasAttribute('src')) node.replaceWith(doc.createTextNode('[Зображення · '+(node.alt||'адреса файлу')+']'));
+  }
+  const policy=doc.createElement('meta');policy.httpEquiv='Content-Security-Policy';policy.content=previewPolicy;doc.head.prepend(policy);
+  const view=doc.createElement('style');view.textContent='body{font-family:system-ui,sans-serif;margin:18px;overflow-wrap:anywhere}img{max-width:100%}';doc.head.append(view);
+  return '<!doctype html>'+doc.documentElement.outerHTML;
+}
+function codeSource(t){
+  return t.code.split('@@').map((piece,i)=>piece+(i<t.fields.length?(t.fields[i].options[state.answers[t.id]?.[i]]??''):'')).join('');
+}
+function updateCodePreview(t){
+  if(!$('codeFrame')) return;
+  const source=codeSource(t);
+  $('codeFrame').srcdoc=safePreview(source);
+  const doc=new DOMParser().parseFromString(source,'text/html');
+  $('previewTitle').textContent='Назва вкладки · '+(doc.title||'не задано в цьому фрагменті');
+  $('previewNote').textContent=t.id==='h6'?'Файл school.jpg умовний. У власному сайті зображення потрібно покласти поруч із HTML-файлом.':'Браузер може показати результат навіть за помилки в розмітці. Умови завдання перевіряє кнопка «Перевірити».';
+}
+
+function frameControls(parent,frame){
+  const bar=add(parent,'div',undefined,'frame-actions');
+  for(const [label,phone] of [['Широкий вигляд',false],['Телефон · 320 px',true]]){
+    const node=button(label,()=>{
+      frame.classList.toggle('phone',phone);
+      Array.from(bar.children).forEach((child,i)=>child.setAttribute('aria-pressed',i===(phone?1:0)));
+    });
+    node.setAttribute('aria-pressed',!phone);bar.append(node);
+  }
+}
+
+function renderProject(){
+  const goals=add($('work'),'ul',undefined,'rubric');projectGoals.forEach(goal=>add(goals,'li',goal));
+  const authorHint=add($('work'),'div',undefined,'policy');
+  authorHint.id='authorHint';
+  add(authorHint,'p','Твої збережені дані - '+fullName()+'. Для підпису автора встав цей рядок після <hr>.');
+  add(authorHint,'code','<h3>'+fullName()+'</h3>');
+  const studio=add($('work'),'div',undefined,'studio');
+  const left=add(studio,'div');
+  const label=add(left,'label','HTML-код');label.htmlFor='editor';
+  const editor=add(left,'textarea');editor.id='editor';editor.spellcheck=false;editor.maxLength=40000;editor.value=state.project;editor.readOnly=solved(current());
+  const controls=add(left,'div',undefined,'frame-actions');
+  controls.append(button('Оновити перегляд',updateProjectPreview),button('Завантажити index.html',downloadPage));
+  editor.addEventListener('input',()=>{state.project=editor.value;save();showFeedback();updateProjectPreview();});
+  const right=add(studio,'aside');add(right,'h2','Твоя сторінка');
+  const frame=el('iframe');frame.id='projectFrame';frame.title='Перегляд власної HTML-сторінки';frame.setAttribute('sandbox','');frame.style.minHeight='460px';
+  frameControls(right,frame);add(right,'div',undefined,'frame-wrap').append(frame);
+  const title=add(right,'p',undefined,'small');title.id='projectTitle';
+  add(right,'p','Перегляд показує зміни без публікації. Для оновлення локального файлу після завантаження збережи його в редакторі й натисни F5 у браузері.','small');
+  updateProjectPreview();
+}
+function updateProjectPreview(){
+  if(!$('projectFrame')) return;
+  $('projectFrame').srcdoc=safePreview(state.project);
+  $('projectTitle').textContent='Назва вкладки · '+(new DOMParser().parseFromString(state.project,'text/html').title||'не задано');
+}
+function evaluateProject(source){
+  const doc=new DOMParser().parseFromString(source,'text/html');
+  const text=node=>normalize(node?.textContent);
+  const after=(a,b)=>Boolean(a&&b&&(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING));
+  const heading=doc.querySelector('h1');
+  const section=Array.from(doc.querySelectorAll('h2')).find(node=>text(node)==='Розклад');
+  const paragraphs=Array.from(doc.querySelectorAll('p'));
+  const robot=paragraphs.find(node=>text(node)==='Робототехніка - у вівторок.');
+  const art=paragraphs.find(node=>text(node)==='Малювання - у середу.');
+  const link=Array.from(doc.querySelectorAll('a')).find(node=>node.getAttribute('href')==='https://man.gov.ua/' && text(node)==='Мала академія наук');
+  const hr=Array.from(doc.querySelectorAll('hr')).find(node=>after(link,node));
+  const author=Array.from(doc.querySelectorAll('h3')).find(node=>text(node)===normalize(fullName()));
+  const safe=!doc.querySelector('script,iframe,object,embed,base,meta[http-equiv]') && !Array.from(doc.querySelectorAll('*')).some(node=>Array.from(node.attributes).some(attr=>/^on/i.test(attr.name)));
+  const criteria=[
+    ['Структура, українська мова, UTF-8 та ширина екрана',Boolean(/^\s*<!doctype\s+html\s*>/i.test(source) && /<html\b/i.test(source) && /<head\b/i.test(source) && /<body\b/i.test(source) && /<\/body\s*>/i.test(source) && /<\/html\s*>/i.test(source) && doc.documentElement.lang.toLowerCase()==='uk' && doc.querySelector('meta[charset]')?.getAttribute('charset').toLowerCase()==='utf-8' && /(?:^|,)\s*width\s*=\s*device-width\s*(?:,|$)/i.test(doc.querySelector('meta[name="viewport"]')?.content??''))],
+    ['Назва вкладки «Гуртки школи»',doc.title==='Гуртки школи'],
+    ['Синій заголовок h1 «Обери заняття»',text(heading)==='Обери заняття' && ['blue','rgb(0, 0, 255)'].includes(heading?.style.color)],
+    ['Заголовок h2 «Розклад» після h1',after(heading,section)],
+    ['Перший абзац про робототехніку під розкладом',Boolean(robot&&after(section,robot))],
+    ['Другий абзац про малювання',Boolean(art&&robot!==art&&after(robot,art))],
+    ['Важливе слово «Робототехніка»',Array.from(robot?.querySelectorAll('strong')??[]).some(node=>text(node)==='Робототехніка')],
+    ['Посилання з потрібною адресою та текстом після абзаців',Boolean(link&&after(art,link))],
+    ['Горизонтальна лінія після посилання',Boolean(hr)],
+    ['Підпис автора третього рівня під лінією',Boolean(author&&after(hr,author))]
+  ];
+  return criteria.map(([label,pass])=>({label,pass:safe&&Boolean(pass)}));
+}
+function evaluate(t){
+  if(t.kind==='project') return evaluateProject(state.project);
+  if(t.kind==='choice') return [{label:t.hint,pass:state.answers[t.id]===t.answer}];
+  return t.fields.map((f,i)=>({label:'Пропуск '+(i+1)+' · '+f.hint,pass:f.valid.includes(f.options[state.answers[t.id]?.[i]])}));
+}
+function showFeedback(message=''){
+  const area=$('feedback'),t=current();area.replaceChildren();area.className='feedback';
+  if(message) add(area,'p',message);
+  const row=history(t).find(entry=>entry.signature===signature(t));
+  if(row){
+    area.classList.add(row.correct?'good':'bad');
+    add(area,'p',row.correct?'Зараховано. Завдання виконано правильно.':'Правильно '+row.passed+' із '+row.total+'. Виправ рішення й перевір ще раз.');
+    const list=add(area,'ul');
+    row.criteria.filter(item=>t.kind==='project'||!item.pass).forEach(item=>add(list,'li',(item.pass?'✓ ':'✗ ')+item.label));
+  }
+  const errors=history(t).filter(entry=>!entry.correct).length;
+  if(errors) add(area,'p','Помилкових перевірок у цьому завданні - '+errors+'.','small');
+}
+$('check').addEventListener('click',()=>{
+  const t=current();
+  if(solved(t)) return;
+  if((t.kind==='choice' && state.answers[t.id]===undefined)||
+    (t.kind==='code' && t.fields.some((_,i)=>state.answers[t.id]?.[i]===undefined)) ||
+    (t.kind==='project' && !state.project.trim())){
+    showFeedback('Спочатку заповни всі пропуски або запропонуй рішення. Порожня відповідь не є спробою.');return;
+  }
+  if(history(t).some(row=>row.signature===signature(t))){showFeedback('Це рішення вже перевірено. Повторна перевірка не додає помилки.');return;}
+  const criteria=evaluate(t),passed=criteria.filter(item=>item.pass).length;
+  (state.history[t.id]??=[]).push({signature:signature(t),criteria,passed,total:criteria.length,correct:passed===criteria.length});
+  save();renderTask();
+});
+$('prev').addEventListener('click',()=>selectTask(state.index-1));
+$('next').addEventListener('click',()=>{
+  const t=current();
+  if(t.kind!=='project'){selectTask(state.index+1);return;}
+  const unchecked=lessons.findIndex(entry=>history(entry).length===0);
+  if(unchecked!==-1){selectTask(unchecked);showFeedback('Перед тестом перевір хоча б одне рішення в кожному завданні.');return;}
+  go('quiz');
+});
+const grade=(raw,max)=>Math.max(1,Math.min(12,Math.floor(12*raw/max+.5+1e-10)));
+const num=value=>value.toLocaleString('uk-UA',{maximumFractionDigits:2});
+function practiceResult(){
+  const details=lessons.filter(t=>t.points).map(t=>{
+    const rows=history(t);
+    const credits=rows.map((row,i)=>t.points*row.passed/row.total*[1,.9,.8][Math.min(i,2)]);
+    const correct=rows.findIndex(row=>row.correct);
+    const earned=correct<0?Math.max(0,...credits):credits[correct];
+    return {title:t.title,earned,max:t.points,errors:rows.filter(row=>!row.correct).length};
+  });
+  const raw=details.reduce((sum,row)=>sum+row.earned,0),max=details.reduce((sum,row)=>sum+row.max,0);
+  return {raw,max,grade:grade(raw,max),details};
+}
+function renderQuiz(){
+  $('questions').replaceChildren();
+  quizQuestions.forEach(([title,options],i)=>{
+    const fieldset=add($('questions'),'fieldset',undefined,'quiz-question');add(fieldset,'legend',(i+1)+'. '+title);
+    options.forEach((text,value)=>{
+      const label=add(fieldset,'label',undefined,'radio-option');
+      const input=add(label,'input');input.type='radio';input.name='q'+i;input.value=value;input.required=true;input.checked=state.quiz[i]===value;
+      input.addEventListener('change',()=>{state.quiz[i]=value;save();});
+      add(label,'span',text);
+    });
+  });
+}
+$('quizForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(quizQuestions.some((_,i)=>state.quiz[i]==null)) return;
+  const details=quizQuestions.map(([, ,answer],i)=>state.quiz[i]===answer);
+  const raw=details.filter(Boolean).length,max=details.length;
+  state.result={practice:practiceResult(),quiz:{raw,max,grade:grade(raw,max),details}};
+  go('results');
+});
+function renderResults(){
+  $('student').textContent=fullName()+' · '+state.profile.className;
+  $('scores').replaceChildren();
+  for(const [title,result] of [['Практика HTML',state.result.practice],['Підсумковий тест',state.result.quiz]]){
+    const card=add($('scores'),'div',undefined,'score-card');add(card,'h2',title);add(card,'div',result.grade+' / 12','score');add(card,'p',num(result.raw)+' із '+result.max+' балів','small');
+  }
+  $('practiceDetails').replaceChildren();
+  for(const row of state.result.practice.details){
+    const item=add($('practiceDetails'),'div',undefined,'result-row');add(item,'strong',row.title+' · '+num(row.earned)+' / '+row.max);add(item,'p','Помилкових перевірок - '+row.errors+'.');
+  }
+  $('quizDetails').replaceChildren();
+  quizQuestions.forEach(([title,options,answer],i)=>{
+    const item=add($('quizDetails'),'div',undefined,'result-row');add(item,'strong',(i+1)+'. '+title);add(item,'p','Твоя відповідь - '+options[state.quiz[i]]+'. '+(state.result.quiz.details[i]?'Правильно.':'Правильна відповідь - '+options[answer]+'.'));
+  });
+}
+function download(name,contents,type='text/html;charset=utf-8'){
+  const url=URL.createObjectURL(new Blob([contents],{type}));
+  const link=el('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function downloadPage(){download('index.html',state.project);}
+$('exportPage').addEventListener('click',downloadPage);
+$('exportReport').addEventListener('click',()=>{
+  const report=document.implementation.createHTMLDocument('Вебмайстерня · Результати');report.documentElement.lang='uk';
+  const meta=report.createElement('meta');meta.charset='UTF-8';report.head.prepend(meta);
+  const style=report.createElement('style');style.textContent='body{font:16px/1.6 system-ui;max-width:900px;margin:30px auto;padding:0 20px}h1{font-size:28px}.score{font-size:28px;font-weight:bold}.result-row{border-bottom:1px solid #ddd;padding:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f8;padding:15px}';report.head.append(style);
+  add(report.body,'h1','HTML · Практика та тест');add(report.body,'p',fullName()+' · '+state.profile.className);add(report.body,'p','Звіт сформовано на пристрої учня.');
+  report.body.append($('scores').cloneNode(true));
+  add(report.body,'h2','Практика');report.body.append($('practiceDetails').cloneNode(true));
+  add(report.body,'h2','Тест');report.body.append($('quizDetails').cloneNode(true));
+  add(report.body,'h2','Код сторінки учня');add(report.body,'pre',state.project);
+  download('zvit-html-praktyka.html','<!doctype html>'+report.documentElement.outerHTML);
+});
+$('newWork').addEventListener('click',()=>{
+  if(!confirm('Почати нову роботу? За потреби спочатку завантаж звіт і власну сторінку. Поточний прогрес буде замінено.')) return;
+  state=fresh();$('identityForm').reset();go('identity');
+});
+render();
+$('saveStatus').textContent=storageOK?'Прогрес зберігається автоматично в цьому браузері.':'Автозбереження недоступне.';
+</script></body></html>
